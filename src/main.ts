@@ -11,6 +11,10 @@ import * as path from "path";
 import * as os from "os";
 import { localDate, rollover } from "./day";
 
+if (process.platform === "linux" && !app.isPackaged) {
+  app.setDesktopName("clocki.desktop");
+}
+
 app.disableHardwareAcceleration();
 app.commandLine.appendSwitch("enable-features", "GlobalShortcutsPortal");
 Menu.setApplicationMenu(null);

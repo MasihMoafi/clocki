@@ -16,6 +16,7 @@
   "scripts": {
     "dev": "tsc && electron dist/main.js",
     "build": "tsc",
+    "postinstall": "node node_modules/electron/install.js",
     "start": "electron dist/main.js",
     "snap": "npm run build && electron-builder --linux snap --publish never",
     "reset": "electron dist/main.js --reset",
