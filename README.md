@@ -1,6 +1,6 @@
 # Clocki ⏱️
 
-> A minimalist, frameless desktop floating timer overlay for tracking daily focus hours.
+> Keep today’s focus time beside your work. Click once to pause or resume.
 
 ![Clocki Banner](assets/banner.jpg)
 
@@ -18,27 +18,41 @@
 
 ---
 
-## Features
-
-- **Tiny overlay**: Compact `66 × 24px` floating HUD.
-- **Always on top**: Stays visible without taking over your workspace.
-- **Instant controls**:
-  - **Left click**: Pause / Resume.
-  - **Double click**: Reset to `0.00h`.
-  - **Right click**: Pause / Reset / Hide / Quit menu.
-  - **Drag**: Reposition; Clocki remembers where you left it.
-- **Global hotkeys**:
-  - `Ctrl+Alt+T`: Pause / Resume timer.
-  - `Ctrl+Alt+C`: Switch display mode (Timer / Clock).
-  - `Ctrl+Alt+R`: Reset active timer session.
-  - `Ctrl+Alt+H`: Show / Hide overlay.
-- **Persistence**: Session history and window position survive restarts.
-- **Daily reset**: Focus time automatically starts fresh each day.
-- **Offline UI**: No remote font or web dependency.
-
----
-
 ## Quick Start
+
+Install [Clocki from the Snap Store](https://snapcraft.io/clocki) with `sudo snap install clocki`,
+or get the AppImage or Debian package from [GitHub releases](https://github.com/MasihMoafi/clocki/releases/latest).
+
+### Try a short session
+
+1. Drag the timer beside your editor. If the digits are pulsing, click once to start.
+2. Work for 20 seconds. If you started at zero, the display should now read `0.01h`.
+3. Click once to pause, then once more to resume. The digits pulse while paused. Each session adds to the same daily total.
+
+Clocki 1.2.1 displays **decimal hours**. Each hundredth is 36 seconds. The
+display rounds to the nearest hundredth, so the first change takes about
+18 seconds. A reading of `1.50h` means one hour and 30 minutes.
+
+**Double-clicking clears the whole day’s total.** Use a single click to pause.
+
+## Controls
+
+| Action | Mouse | Keyboard |
+|---|---|---|
+| Pause or resume | Click once | `Ctrl+Alt+T` |
+| Clear today’s total | Double-click | `Ctrl+Alt+R` |
+| Show the clock or return to the timer | Right-click and choose **Mode** | `Ctrl+Alt+C` |
+| Hide the window | Right-click and choose **Hide** | `Ctrl+Alt+H` also brings it back |
+
+The overlay starts at 90 × 32 pixels. Resize it to more than 120 pixels wide
+to see the clock and its **Mode** menu. Moving the timer away from the screen
+edge first gives you room to enlarge it.
+
+Clocki saves your window position and session times on your computer. At local midnight
+the new day starts at zero. If the timer was running, it continues counting
+from midnight.
+
+## Build from source
 
 ### Prerequisites
 
@@ -51,7 +65,7 @@ npm run build
 ./clocki.sh
 ```
 
-Reset from the terminal:
+To clear today’s total from the terminal:
 
 ```bash
 npm run reset
@@ -78,9 +92,7 @@ sudo snap install --dangerous release/clocki_*.snap
 
 ## Publish to the Snap Store
 
-1. Create/sign into your Snapcraft developer account.
-2. Request the public snap name `clocki` at `https://dashboard.snapcraft.io/register-snap/`. New names may require manual review.
-3. Once the name is approved, authenticate and upload:
+The [Clocki listing](https://snapcraft.io/clocki) is already live. Maintainers with publishing access can authenticate and upload:
 
 ```bash
 sudo snap install snapcraft --classic
@@ -103,7 +115,7 @@ MIT © Masih Moafi
 - [Rustidian](https://github.com/MasihMoafi/rustidian): a native Markdown notebook for Linux that opens Obsidian-format vaults
 - [rag-mcp](https://github.com/MasihMoafi/rag-mcp): local hybrid search over your documents, as a CLI and MCP server
 - [Skills](https://github.com/MasihMoafi/skills): SKILL.md workflows for coding agents
-- [WhisperType](https://github.com/MasihMoafi/WhisperType): local voice input for developers
+- [WhisperType](https://github.com/MasihMoafi/WhisperType#recordings-and-privacy) for Linux dictation with online transcription
 - [Read Aloud](https://github.com/MasihMoafi/read-aloud): select text, press Super+R, hear it in a local voice
 - [Love Spot](https://github.com/MasihMoafi/love-spot): a shared drawing board where characters talk, draw and compete with you
 - [SVG Studio](https://svg.masihmoafi.com): high-quality image vectorization
